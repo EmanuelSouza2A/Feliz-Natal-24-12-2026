@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uma mensagem especial de Natal 🎄</title>
+<meta property="og:title" content="Uma mensagem especial de Natal 🎄">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@700&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{--pinho:#0f4d2e;--verm:#b3122a;--vinho:#6e0a19;--ouro:#f2c14e;--ouro2:#a87312;--neve:#fff;--creme:#fbf1d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lora,Georgia,serif;color:#3b2012;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 30%,#1c6b43,var(--pinho) 45%,#041a10) fixed}
+h1,h2{font-family:'Mountains of Christmas',Georgia,serif}
+.luzes{position:fixed;inset:0 0 auto;display:flex;justify-content:space-around;border-top:3px solid #062515;z-index:6;pointer-events:none}
+.luzes i{width:10px;height:16px;border-radius:50%;animation:pisca 1.4s infinite alternate}
+@keyframes pisca{from{opacity:.35}to{opacity:1;box-shadow:0 0 14px 4px currentColor}}
+.p{position:fixed;pointer-events:none;z-index:1}
+.neve{top:-30px;color:#fff;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(35px,110vh) rotate(360deg)}}
+.estrela{color:var(--ouro);animation:cintila 2.4s ease-in-out infinite alternate}
+@keyframes cintila{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
+.enfeite{font-size:clamp(28px,7vw,54px);animation:flutua 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(5deg)}}
+
+#capa{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(90px,16vh,130px);padding:50px 16px 90px;text-align:center;transition:opacity .9s,transform .9s}
+#capa h1{color:var(--creme);font-size:clamp(1.8rem,7.5vw,3rem);max-width:620px;text-shadow:0 0 18px #f2c14eaa}
+.env{position:relative;width:min(360px,88vw);aspect-ratio:36/24;perspective:900px;filter:drop-shadow(0 0 22px #f2c14e88) drop-shadow(0 18px 20px #0009);animation:flutua 4s ease-in-out infinite}
+.fundo,.frente,.aba,.mini{position:absolute}
+.fundo{inset:0;background:var(--vinho);border-radius:10px}
+.mini{left:7%;right:7%;top:8%;height:84%;background:var(--creme);border:3px double var(--ouro2);border-radius:6px;z-index:2;display:grid;place-items:center;font:700 1.7rem 'Dancing Script',cursive;color:var(--verm);transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+.frente{inset:0;width:100%;height:100%;z-index:3}
+.aba{left:0;top:0;width:100%;height:58%;z-index:4;transform-origin:top;transition:transform .9s ease;background:var(--ouro);clip-path:polygon(0 0,100% 0,50% 100%)}
+.aba::after{content:'';position:absolute;inset:0 3px 5px;background:linear-gradient(#d51c37,#8d0d1f);clip-path:polygon(0 0,100% 0,50% 100%)}
+#selo{position:absolute;left:50%;top:56%;width:96px;height:96px;margin:-48px;z-index:5;border:0;background:none;cursor:pointer;border-radius:50%;animation:pulsa 1.6s infinite}
+.meia{position:absolute;inset:0;display:grid;place-items:center;border-radius:46% 52% 48% 50%;background:radial-gradient(circle at 35% 30%,#fff1ad,var(--ouro) 45%,var(--ouro2));box-shadow:inset 0 0 0 7px #c8922a,inset 0 0 0 9px #ffe79a;font:700 1.4rem 'Mountains of Christmas',Georgia,serif;color:#553000;transition:transform .7s ease-in,opacity .7s}
+.a{clip-path:polygon(0 0,56% 0,43% 30%,57% 55%,45% 78%,52% 100%,0 100%)}
+.b{clip-path:polygon(56% 0,100% 0,100% 100%,52% 100%,45% 78%,57% 55%,43% 30%)}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 #f2c14ecc}100%{box-shadow:0 0 0 22px #f2c14e00}}
+.rompe #selo{animation:none;pointer-events:none}
+.rompe .a{transform:translate(-60px,50px) rotate(-40deg);opacity:0}
+.rompe .b{transform:translate(60px,50px) rotate(40deg);opacity:0}
+.rompe .env{animation:none}
+.abre .aba{transform:rotateX(180deg);z-index:1}
+.sai .mini{transform:translateY(-62%)}
+.some #capa{opacity:0;transform:scale(1.15)}
+
+#carta{display:none;position:relative;z-index:2;padding:55px 14px 110px;min-height:100vh;align-items:center;justify-content:center}
+.lendo #capa{display:none}.lendo #carta{display:flex}
+.papel{position:relative;width:100%;max-width:640px;text-align:center;padding:36px clamp(20px,6vw,54px);background:radial-gradient(circle,#fffaf0,var(--creme) 70%,#f0dfb8);border:4px solid var(--ouro);outline:2px solid var(--ouro2);outline-offset:-12px;border-radius:14px;box-shadow:0 0 40px #f2c14e77,0 25px 50px #000a;animation:cresce 1.3s cubic-bezier(.2,.8,.2,1)}
+@keyframes cresce{from{opacity:0;transform:translateY(60px) scale(.45)}}
+.canto{position:absolute;font-size:2rem;animation:flutua 4s ease-in-out infinite}
+.papel h2{color:var(--verm);font-size:clamp(2.6rem,12vw,4rem);margin:6px 0}
+.enf{font-size:1.5rem;letter-spacing:8px}
+.papel p{font-size:clamp(1.05rem,4.3vw,1.2rem);line-height:1.8;margin:20px 0;animation:surge 1s both}
+.papel p:nth-of-type(1){animation-delay:.7s}.papel p:nth-of-type(2){animation-delay:1.3s}.papel p:nth-of-type(3){animation-delay:1.9s}
+.papel p.ass{font:700 1.8rem 'Dancing Script',cursive;color:var(--verm);animation-delay:2.5s}
+@keyframes surge{from{opacity:0;transform:translateY(16px)}}
+
+#som{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;width:50px;height:50px;border-radius:50%;border:2px solid var(--ouro);background:#041a10dd;color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 0 14px #f2c14e88}
+#yt-caixa{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.p,.luzes i{animation:none}.neve{display:none}}
+
+.papel h2{font:700 clamp(2rem,8.5vw,3rem)/1.35 'Dancing Script',cursive}
+.papel p,.papel p:nth-of-type(n){animation:none;opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s}
+.papel p.ve{opacity:1;transform:none}
+.papel p.destaque,.papel p.ass{font:700 clamp(1.5rem,6.5vw,2rem)/1.5 'Dancing Script',cursive;color:var(--verm)}
+.sep{display:flex;align-items:center;gap:14px;color:var(--verm);font-size:1.4rem}
+.sep::before,.sep::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.coracao{bottom:-40px;z-index:1;opacity:.55;animation:sobe linear infinite}
+@keyframes sobe{to{transform:translate(30px,-115vh) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.coracao{display:none}}
+</style>
+</head>
+<body>
+<div id="aviso" role="alertdialog" style="display:none;position:fixed;inset:0;z-index:99;background:#041a10;color:#fbf1d9;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center">
+  <div style="font-size:3rem">🎄</div>
+  <h2 style="color:#f2c14e">Navegador não compatível</h2>
+  <p>Para ver a carta e ouvir a música do melhor jeito, abra este link no <b>Google Chrome</b>.</p>
+  <button id="copiar" style="padding:12px 22px;border-radius:30px;border:0;background:#f2c14e;font-weight:bold">Copiar link</button>
+  <button id="seguir" style="background:none;border:0;color:#fbf1d9;text-decoration:underline">Continuar mesmo assim</button>
+</div>
+<script>
+(function(){
+  var u=navigator.userAgent;
+  var chrome=/CriOS\//.test(u)||(/Chrome\//.test(u)&&!/Edg|OPR|SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(u));
+  if(chrome)return;
+  var a=document.getElementById('aviso');a.style.display='flex';
+  document.getElementById('seguir').onclick=function(){a.style.display='none'};
+  document.getElementById('copiar').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copiado ✔'})};
+})();
+</script>
+<div class="luzes" id="luzes" aria-hidden="true"></div>
+<div id="deco" aria-hidden="true"></div>
+
+<main id="capa">
+  <h1>🎄 Uma mensagem especial de Natal espera por você! ❤️</h1>
+  <div class="env">
+    <div class="fundo"></div>
+    <div class="mini">Para o meu amor ❤</div>
+    <svg class="frente" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0L180 140L360 0V232Q360 240 352 240H8Q0 240 0 232Z" fill="#b3122a"/>
+      <path d="M0 240L150 118M360 240L210 118M0 0L180 140L360 0" stroke="#f2c14e" stroke-width="2.5" fill="none"/>
+    </svg>
+    <div class="aba"></div>
+    <button id="selo" aria-label="Abrir a carta"><span class="meia a">ABRIR</span><span class="meia b">ABRIR</span></button>
+  </div>
+</main>
+
+<section id="carta">
+  <article class="papel">
+    <span class="canto" style="left:6px;top:6px">🌿</span><span class="canto" style="right:6px;top:6px">🔔</span>
+    <span class="canto" style="left:6px;bottom:6px">🎁</span><span class="canto" style="right:6px;bottom:6px">🌿</span>
+    <div class="enf" aria-hidden="true">🔔⭐🔔</div>
+    <h2>🎄❤️✨ Feliz Natal, meu amor! ✨❤️🎄</h2>
+    <div class="sep" aria-hidden="true">♥</div>
+    <p>Meu amor, neste Natal eu queria encontrar as palavras mais bonitas do mundo para conseguir expressar tudo aquilo que sinto por você, mas, sinceramente, acho que nem todas as palavras seriam suficientes para explicar o tamanho do carinho, do amor e da felicidade que você representa na minha vida. 🥹❤️</p>
+    <p>Entre tantas luzes, enfeites, presentes e comemorações, existe uma coisa que considero muito mais especial do que tudo isso: ter você na minha vida. Você é uma pessoa que faz meus dias terem mais sentido, que consegue despertar sentimentos lindos dentro de mim e que ocupa um lugar muito especial no meu coração. 🎁💗</p>
+    <p>Neste Natal, meu desejo é que Deus cuide de você em cada instante, proteja seus passos, ilumine seus caminhos e encha seu coração de paz, alegria, saúde e felicidade. Que nunca faltem motivos para sorrir, sonhos para realizar e esperança para continuar. 🙏🏻✨</p>
+    <p>Quero que você saiba que sou muito feliz por ter você. Talvez eu não consiga demonstrar todos os dias, talvez às vezes me faltem palavras para explicar o que sinto, mas existe um carinho enorme dentro de mim por você. Eu gosto dos seus detalhes, do seu jeitinho, da sua maneira de ser e de tudo aquilo que faz você ser essa pessoa tão especial. 🥰❤️</p>
+    <div class="sep" aria-hidden="true">🎀</div>
+    <p>Se eu pudesse colocar um presente dentro de uma caixinha e entregar a você, seria a certeza de nunca duvidar do quanto você é amada, querida e importante. Porque você merece receber carinho, respeito, cuidado, compreensão e todo aquele amor que faz o coração ficar quentinho. 🎀💝</p>
+    <p>E sabe, meu amor? Eu não desejo apenas um Natal bonito ao seu lado. Desejo muitos outros Natais, muitos aniversários, muitas conquistas, muitos momentos felizes e até aqueles dias difíceis em que a gente precise segurar a mão um do outro e lembrar que não estamos sozinhos. Quero que a nossa história seja construída com amor, sinceridade, respeito, paciência, fidelidade e Deus sempre à frente de tudo. 🤍🙏🏻</p>
+    <p>Que a magia do Natal não fique somente nesta noite, mas permaneça em nossos corações durante todos os dias do ano. Que a gente nunca perca a capacidade de demonstrar carinho, de cuidar um do outro, de sorrir juntos e de valorizar cada pequeno momento. 🌟🎄</p>
+    <p>Sei que não existem relacionamentos perfeitos, mas acredito que existem pessoas que valem a pena, sentimentos que merecem cuidado e histórias que merecem ser vividas com dedicação. E eu espero continuar construindo momentos lindos com você. ❤️</p>
+    <div class="sep" aria-hidden="true">💝</div>
+    <p>Quero que você se sinta abraçada, mesmo que eu não esteja pertinho neste exato momento. Imagine um abraço bem apertado, daqueles demorados, acompanhado de um beijo cheio de carinho e de um sorriso dizendo baixinho: eu amo ter você na minha vida! 🥹💋</p>
+    <p>Obrigado por ser você, por fazer parte da minha história e por ocupar um espaço tão bonito no meu coração.</p>
+    <p class="destaque">Feliz Natal, minha princesa, meu amor, minha menina! 🎅🏻🎄❤️</p>
+    <p>Que Deus abençoe sua vida, seus sonhos, sua família e o nosso amor. Que o próximo ano seja cheio de bênçãos, realizações e momentos inesquecíveis para nós.</p>
+    <p>E, se existe um presente que eu gostaria de continuar recebendo da vida, é a oportunidade de viver muitos momentos felizes ao seu lado. Porque, entre todos os presentes que o Natal poderia me oferecer, você é um dos mais especiais. 🎁❤️</p>
+    <p class="destaque">Eu te amo, meu amor! Feliz Natal! 🎄🥹💗</p>
+    <p class="ass">Com todo o meu carinho, amor e coração! ❤️✨</p>
+    <div class="enf" aria-hidden="true">🎄🎅🎄</div>
+  </article>
+</section>
+
+<button id="som" aria-label="Tocar ou pausar a música">▶</button>
+<div id="yt-caixa" aria-hidden="true"><div id="yt"></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},c=document.body.classList;
+var VIDEO='J06aSFthX1Y',player,pronto=false,quer=true,tocando=false;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('yt',{width:200,height:200,videoId:VIDEO,
+    playerVars:{autoplay:1,controls:0,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+    events:{
+      onReady:function(){pronto=true;player.setVolume(40);if(quer)player.playVideo()},
+      onStateChange:function(e){tocando=e.data===1;$('som').textContent=tocando?'❚❚':'▶'},
+      onError:function(){$('som').textContent='🔇';$('som').title='Música indisponível'}
+    }});
+}
+function tocar(){quer=true;if(pronto){player.unMute();player.playVideo()}}
+$('som').onclick=function(){if(tocando){quer=false;player.pauseVideo()}else tocar()};
+$('selo').onclick=function(){
+  tocar();
+  c.add('rompe');brilho();
+  setTimeout(function(){c.add('abre')},600);
+  setTimeout(function(){c.add('sai')},1500);
+  setTimeout(function(){c.add('some')},2800);
+  setTimeout(function(){c.add('lendo');scrollTo(0,0)},3700);
+};
+function el(cls,txt,css,pai){var e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.cssText=css;(pai||$('deco')).appendChild(e);return e}
+var r=Math.random;
+for(var i=0;i<40;i++)el('p neve','❄','left:'+r()*96+'vw;font-size:'+(8+r()*14)+'px;animation-duration:'+(9+r()*9)+'s;animation-delay:-'+r()*16+'s;opacity:'+(.4+r()*.6));
+for(i=0;i<22;i++)el('p estrela','✦','left:'+r()*96+'vw;top:'+r()*96+'vh;animation-delay:-'+r()*3+'s');
+[['🎄','left:2vw;bottom:8vh'],['🎄','right:2vw;bottom:8vh'],['🎅','left:4vw;top:6vh'],['🦌','right:4vw;top:6vh'],['🎁','left:16vw;bottom:7vh'],['⛄','right:16vw;bottom:7vh']].forEach(function(d){el('p enfeite',d[0],d[1])});
+var cores=['#ff3b4e','#3ddc7f','#f2c14e','#ffffff'];
+for(i=0;i<16;i++){var l=el('', '', 'color:'+cores[i%4]+';background:'+cores[i%4]+';animation-delay:-'+i*.35+'s',$('luzes'));l.outerHTML='<i style="'+l.style.cssText.replace(/"/g,"'")+'"></i>'}
+function brilho(){for(var k=0;k<40;k++){var e=el('p','✨','left:50%;top:55%;z-index:8;transition:transform 1.5s ease-out,opacity 1.5s');(function(e){setTimeout(function(){e.style.transform='translate('+(r()-.5)*90+'vw,'+(r()-.6)*80+'vh)';e.style.opacity=0},30);setTimeout(function(){e.remove()},1700)})(e)}}
+
+for(i=0;i<12;i++)el('p coracao',['❤️','💗','✨'][i%3],'left:'+r()*94+'vw;font-size:'+(12+r()*14)+'px;animation-duration:'+(9+r()*8)+'s;animation-delay:-'+r()*14+'s');
+var ver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ve');ver.unobserve(e.target)}})});
+document.querySelectorAll('.papel p').forEach(function(p){ver.observe(p)});
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
